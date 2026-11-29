@@ -50,3 +50,17 @@ Mục `[Cao]` xếp trước. Xem việc nặng: grep `^### \[Cao\]`.
 - **Vị trí**: `ConsoleTest/`, `.github/workflows/test.yml`.
 - **Vì sao**: phần parse lỗi/serialize thay đổi theo API Gologin, không có test chặn hồi quy.
 - **Ngày ghi**: 2026-11-30
+
+### [Thấp] `Proxy.ToString()` in mật khẩu proxy dạng rõ
+
+- **Vấn đề**: `ToString()` trả `Mode: ..., Proxy: {Username}:{Password}@{Host}:{Port}`.
+- **Vị trí**: `TqkLibrary.Gologin.Api/DataClasses/Proxy.cs:49-52`.
+- **Vì sao**: log hoặc debugger hiển thị object là lộ credential proxy. Nên che mật khẩu (vd `***`).
+- **Ngày ghi**: 2026-11-30
+
+### [Thấp] Lỗi 400 có body không phải JSON làm mất thông tin lỗi
+
+- **Vấn đề**: `HandleError` gọi `JsonConvert.DeserializeObject<GologinErrorResponse>(data)` không bắt lỗi; body 400 là HTML/text (proxy, gateway) thì ném `JsonReaderException` thay cho `GologinException`.
+- **Vị trí**: `TqkLibrary.Gologin.Api/GologinApi.cs:114-115`.
+- **Vì sao**: người gọi bắt `GologinException` sẽ lọt lỗi, và mất status code/body gốc. Nên bọc try/catch, fallback `GologinException` chứa body thô.
+- **Ngày ghi**: 2026-11-30
