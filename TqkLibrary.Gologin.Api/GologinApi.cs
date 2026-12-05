@@ -112,7 +112,21 @@ namespace TqkLibrary.Gologin.Api
                 if (httpResponseMessage.StatusCode == System.Net.HttpStatusCode.BadRequest)
                 {
                     string data = await httpResponseMessage.Content.ReadAsStringAsync().ConfigureAwait(false);
-                    GologinErrorResponse? gologinErrorResponse = JsonConvert.DeserializeObject<GologinErrorResponse>(data);
+                    GologinErrorResponse? gologinErrorResponse;
+                    try
+                    {
+                        gologinErrorResponse = JsonConvert.DeserializeObject<GologinErrorResponse>(data);
+                    }
+                    catch (JsonException)
+                    {
+                        // body is not Gologin JSON (e.g. HTML from a proxy/gateway): keep the raw body instead of leaking JsonReaderException
+                        throw new GologinException(new GologinError()
+                        {
+                            StatusCode = (int)httpResponseMessage.StatusCode,
+                            Message = data,
+                            Errors = new List<Error>(),
+                        });
+                    }
 
                     List<Error> errors = new List<Error>();
                     if (gologinErrorResponse?.Message != null)
