@@ -10,17 +10,19 @@ namespace TqkLibrary.Gologin.Api
     /// </summary>
     public static class Extensions
     {
+        // System.Random is not thread-safe: concurrent calls can corrupt its state, so every access takes this lock.
         static readonly Random random = new Random();
+        static readonly object randomLock = new object();
 
-        internal static int RandomNum { get { return random.Next(0, int.MaxValue); } }
+        internal static int RandomNum { get { lock (randomLock) return random.Next(0, int.MaxValue); } }
 
         internal static int GetRandomNum(int min, int max)
         {
-            return random.Next(min, max + 1);
+            lock (randomLock) return random.Next(min, max + 1);
         }
         internal static int GetRandomParams(params int[] @params)
         {
-            return @params[random.Next(@params.Length)];
+            lock (randomLock) return @params[random.Next(@params.Length)];
         }
         internal static IEnumerable<T> Concat<T>(this IEnumerable<T> input, params T[] input2)
         {

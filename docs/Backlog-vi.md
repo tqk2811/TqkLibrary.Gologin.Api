@@ -2,13 +2,6 @@
 
 Mục `[Cao]` xếp trước. Xem việc nặng: grep `^### \[Cao\]`.
 
-### [Vừa] `Random` static dùng chung không an toàn đa luồng
-
-- **Vấn đề**: `static readonly Random random` được gọi qua `RandomNum`/`GetRandomNum`/`GetRandomParams` không khoá.
-- **Vị trí**: `TqkLibrary.Gologin.Api/Extensions.cs:13-24`.
-- **Vì sao**: `System.Random` gọi đồng thời từ nhiều thread có thể hỏng trạng thái và từ đó chỉ trả 0, làm fingerprint/profile sinh ra trùng nhau. Nên dùng `[ThreadStatic]`, khoá, hoặc `Random.Shared` (net6+).
-- **Ngày ghi**: 2026-11-30
-
 ### [Vừa] `GeneratePreferences` là API public chưa làm xong, luôn trả chuỗi rỗng
 
 - **Vấn đề**: hàm đọc preferences gốc, tính `isDiffOs`, `switch` proxy rỗng rồi `return string.Empty`. Biến `isDiffOs` còn đặt ngược nghĩa (`RuntimeInformation.IsOSPlatform(...)` trả true khi CÙNG OS), nhánh .NET Framework so sánh với `"win"` không giống nhánh kia; `"android"` không phân biệt hoa thường còn các OS khác thì ném `NotSupportedException`.
