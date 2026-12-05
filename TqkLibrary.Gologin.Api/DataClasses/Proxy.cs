@@ -48,7 +48,7 @@ namespace TqkLibrary.Gologin.Api.DataClasses
 
         public override string ToString()
         {
-            return $"Mode: {Mode}, Proxy: {Username}:{Password}@{Host}:{Port}";
+            return $"Mode: {Mode}, Proxy: {Username}:{(string.IsNullOrEmpty(Password) ? string.Empty : "***")}@{Host}:{Port}";
         }
     }
 
