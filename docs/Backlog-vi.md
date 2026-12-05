@@ -16,13 +16,6 @@ Mục `[Cao]` xếp trước. Xem việc nặng: grep `^### \[Cao\]`.
 - **Vì sao**: token hết hạn hoặc bị giới hạn tần suất chỉ thấy `HttpRequestException` chung, khó xử lý theo loại lỗi.
 - **Ngày ghi**: 2026-11-30
 
-### [Thấp] `ConvertToProfileConfig` gán `Plugins` hai lần
-
-- **Vấn đề**: `profileConfig.Plugins` được gán `EnableFlash = false` rồi vài dòng sau gán đè `EnableFlash = true`.
-- **Vị trí**: `TqkLibrary.Gologin.Api/Extensions.cs:88-104`.
-- **Vì sao**: không rõ giá trị nào là ý định; bỏ một lần gán.
-- **Ngày ghi**: 2026-11-30
-
 ### [Thấp] Không có project unit test
 
 - **Vấn đề**: repo chỉ có `ConsoleTest` (chạy tay, cần token thật); không có test cho `ParseGologinErrorData`, `ConvertToProfileConfig`, (de)serialize `DataClasses`.

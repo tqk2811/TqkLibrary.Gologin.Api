@@ -87,11 +87,6 @@ namespace TqkLibrary.Gologin.Api
                 Username = String.Empty,
             };
             profileConfig.Dns = "";
-            profileConfig.Plugins = new Plugins()
-            {
-                EnableFlash = false,
-                EnableVulnerable = true,
-            };
             profileConfig.Timezone = new Timezone()
             {
                 Enabled = true,
