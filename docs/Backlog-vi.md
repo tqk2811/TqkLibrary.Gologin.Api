@@ -9,13 +9,6 @@ Mục `[Cao]` xếp trước. Xem việc nặng: grep `^### \[Cao\]`.
 - **Vì sao**: người dùng gọi API public nhận kết quả rỗng mà không có báo lỗi. Nên làm xong, hoặc ẩn/đánh dấu `[Obsolete]`/ném `NotImplementedException`.
 - **Ngày ghi**: 2026-11-30
 
-### [Vừa] `ExtractTo` không chặn zip-slip
-
-- **Vấn đề**: `Path.Combine(directory, entry.FullName)` rồi `ExtractToFile` không kiểm đường dẫn kết quả còn nằm trong `directory`.
-- **Vị trí**: `TqkLibrary.Gologin.Api/Utils/PreferencesUtils.cs:70-82`.
-- **Vì sao**: hiện chưa có chỗ gọi (internal), nhưng nếu dùng cho zip profile tải về từ server thì entry chứa `..\` ghi được file ra ngoài thư mục đích. Nên so `Path.GetFullPath` với gốc trước khi giải nén (hoặc xoá hàm nếu không dùng).
-- **Ngày ghi**: 2026-11-30
-
 ### [Thấp] `HandleError` chỉ đọc chi tiết lỗi với 400
 
 - **Vấn đề**: mã lỗi khác 400 (401, 403, 404, 429, 5xx) đi thẳng `EnsureSuccessStatusCode()`, mất nội dung body Gologin trả về.

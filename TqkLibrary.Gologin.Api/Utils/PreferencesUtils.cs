@@ -73,9 +73,21 @@ namespace TqkLibrary.Gologin.Api.Utils
             if (string.IsNullOrWhiteSpace(directory)) throw new ArgumentNullException(nameof(directory));
             if (!Directory.Exists(directory)) Directory.CreateDirectory(directory);
 
+            string root = Path.GetFullPath(directory);
+            if (!root.EndsWith(Path.DirectorySeparatorChar.ToString())) root += Path.DirectorySeparatorChar;
+            StringComparison pathComparison = RuntimeInformation.IsOSPlatform(OSPlatform.Windows) ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
+
             foreach (var entry in zipArchive.Entries)
             {
-                FileInfo fileInfo = new FileInfo(Path.Combine(directory, entry.FullName));
+                FileInfo fileInfo = new FileInfo(Path.GetFullPath(Path.Combine(root, entry.FullName)));
+                // zip-slip guard: reject entries whose resolved path escapes the target directory
+                if (!fileInfo.FullName.StartsWith(root, pathComparison))
+                    throw new IOException($"Zip entry '{entry.FullName}' is outside the target directory");
+                if (string.IsNullOrEmpty(entry.Name))
+                {
+                    fileInfo.Directory.Create();
+                    continue;
+                }
                 fileInfo.Directory.Create();
                 entry.ExtractToFile(fileInfo.FullName, true);
             }
