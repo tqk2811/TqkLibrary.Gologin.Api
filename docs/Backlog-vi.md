@@ -2,13 +2,6 @@
 
 Mục `[Cao]` xếp trước. Xem việc nặng: grep `^### \[Cao\]`.
 
-### [Cao] Constructor mặc định dispose `HttpClientHandler` dùng chung của `NetSingleton`
-
-- **Vấn đề**: `GologinApi(string access_token, string localEndPoint)` gọi `this(access_token, NetSingleton.HttpClientHandler, true, ...)`, tức `disposeHandle = true` với handler singleton. `BaseApi` tạo `HttpClient(handler, disposeHandler)` nên dispose một `GologinApi` là dispose luôn handler dùng chung.
-- **Vị trí**: `TqkLibrary.Gologin.Api/GologinApi.cs:46-50`.
-- **Vì sao**: sau khi một instance bị dispose, mọi `GologinApi` (và API khác dùng `NetSingleton.HttpClientHandler`) ném `ObjectDisposedException` ở request kế tiếp. Nên truyền `false` cho handler singleton.
-- **Ngày ghi**: 2026-11-30
-
 ### [Vừa] `Random` static dùng chung không an toàn đa luồng
 
 - **Vấn đề**: `static readonly Random random` được gọi qua `RandomNum`/`GetRandomNum`/`GetRandomParams` không khoá.

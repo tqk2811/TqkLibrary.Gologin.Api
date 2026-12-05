@@ -44,7 +44,7 @@ namespace TqkLibrary.Gologin.Api
         /// 
         /// </summary>
         public GologinApi(string access_token, string localEndPoint = "http://127.0.0.1:36912")
-            : this(access_token, NetSingleton.HttpClientHandler, true, localEndPoint)
+            : this(access_token, NetSingleton.HttpClientHandler, false, localEndPoint)
         {
 
         }
